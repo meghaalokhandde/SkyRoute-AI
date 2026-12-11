@@ -21,8 +21,8 @@ public class User {
 
     private String phoneNumber;
 
-    private String role;
-
+    private String role = "CUSTOMER";
+    
     private LocalDateTime createdAt;
 
     public Long getId() {
