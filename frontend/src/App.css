@@ -1,0 +1,444 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f8fc;
+  color: #14243e;
+}
+
+.navbar {
+  height: 80px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #102b50;
+}
+
+.logo span {
+  color: #2685e8;
+}
+
+.nav-links {
+  display: flex;
+  gap: 35px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #46566d;
+  font-size: 15px;
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 22px;
+  font-size: 14px;
+}
+
+.login-btn {
+  background: white;
+  color: #18365e;
+}
+
+.signup-btn,
+.search-btn {
+  background: #247de0;
+  color: white;
+}
+
+.hero {
+  min-height: 570px;
+  padding: 85px 8% 100px;
+  background: linear-gradient(120deg, #102b50, #1765a8);
+  color: white;
+  text-align: center;
+}
+
+.tagline {
+  color: #9ed5ff;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.2;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: #75c5ff;
+}
+
+.description {
+  color: #d5e5f5;
+  line-height: 1.7;
+  font-size: 16px;
+}
+
+.booking-card {
+  max-width: 1050px;
+  margin: 55px auto 0;
+  padding: 30px;
+  background: white;
+  color: #14243e;
+  border-radius: 14px;
+  text-align: left;
+  box-shadow: 0 15px 40px #071c3733;
+}
+
+.booking-card h2 {
+  font-size: 23px;
+  color: #14243e;
+}
+
+.booking-card > p {
+  color: #7b8797;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.search-fields {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #64748b;
+  letter-spacing: 1px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #334155;
+  background: white;
+}
+
+.search-btn {
+  width: 100%;
+  padding: 15px;
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  padding: 65px 10%;
+  text-align: center;
+}
+
+.features span {
+  font-size: 30px;
+  color: #247de0;
+}
+
+.features h3 {
+  margin: 15px 0 8px;
+}
+
+.features p {
+  color: #7b8797;
+  font-size: 14px;
+}
+
+@media (max-width: 750px) {
+  .navbar {
+    padding: 15px 5%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .nav-links {
+    gap: 15px;
+  }
+
+  .hero {
+    padding: 65px 5%;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .search-fields {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.welcome-user {
+  color: #18365e;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 35px 15px;
+  background: linear-gradient(120deg, #102b50, #1765a8);
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 38px;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 15px 40px #071c3740;
+}
+
+.auth-logo {
+  text-align: center;
+  font-size: 24px;
+  font-weight: bold;
+  color: #102b50;
+  margin-bottom: 28px;
+}
+
+.auth-logo span {
+  color: #247de0;
+}
+
+.auth-card h1 {
+  text-align: center;
+  color: #14243e;
+  font-size: 27px;
+}
+
+.auth-card > p {
+  text-align: center;
+  color: #7b8797;
+  margin: 10px 0 25px;
+  font-size: 14px;
+}
+
+.auth-card label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #334155;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.auth-card input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  outline: none;
+  font-size: 14px;
+}
+
+.auth-card input:focus {
+  border-color: #247de0;
+}
+
+.auth-submit {
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
+  color: white;
+  background: #247de0;
+  font-weight: bold;
+}
+
+.auth-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.auth-switch {
+  margin-top: 22px;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.auth-switch button {
+  padding: 5px 8px;
+  color: #247de0;
+  background: transparent;
+  font-weight: bold;
+}
+
+.auth-error,
+.auth-success {
+  padding: 11px;
+  margin: 15px 0;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.auth-error {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.auth-success {
+  color: #067647;
+  background: #d1fadf;
+}
+
+
+.flights-page {
+  min-height: 100vh;
+  padding: 35px 7%;
+  background: #f4f7fc;
+  color: #14243e;
+}
+
+.back-btn {
+  background: transparent;
+  color: #247de0;
+  font-weight: bold;
+  margin-bottom: 30px;
+}
+
+.flights-page h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.flights-page > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.flight-search-form {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding: 22px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px #14243e12;
+}
+
+.flight-search-form input,
+.flight-search-form select {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+}
+
+.flight-search-form button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  color: white;
+  background: #247de0;
+  font-weight: bold;
+  border-radius: 7px;
+}
+
+.flight-results {
+  margin-top: 25px;
+}
+
+.flight-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  margin-bottom: 15px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #14243e10;
+}
+
+.flight-card h3 {
+  color: #247de0;
+}
+
+.flight-card p {
+  color: #64748b;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.no-flights,
+.flight-error {
+  padding: 20px;
+  text-align: center;
+}
+
+.flight-error {
+  color: #b42318;
+}
+
+@media (max-width: 700px) {
+  .flight-search-form {
+    grid-template-columns: 1fr;
+  }
+
+  .flight-card {
+    flex-wrap: wrap;
+  }
+}
+
+.field input[type="date"] {
+  display: block;
+  width: 100%;
+  height: 45px;
+  padding: 10px;
+  background-color: #ffffff;
+  color: #14243e;
+  border: 1px solid #dce3ed;
+  border-radius: 7px;
+  cursor: pointer;
+  color-scheme: light;
+}
+
+.field input[type="date"]::-webkit-calendar-picker-indicator {
+  display: block;
+  opacity: 1;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+}
