@@ -57,6 +57,8 @@ public class SecurityConfig {
                         .requestMatchers("/api/bookings/**")
                         .hasAnyRole("ADMIN", "CUSTOMER")
 
+                        .requestMatchers("/api/admin/dashboard/**").hasRole("ADMIN")
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(

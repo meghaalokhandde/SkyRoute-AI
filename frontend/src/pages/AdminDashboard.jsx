@@ -4,9 +4,11 @@ import { useEffect, useState } from "react";
 function AdminDashboard({ onBack }) {
     const [flights, setFlights] = useState([]);
     const [bookings, setBookings] = useState([]);
+    const [stats, setStats] = useState(null);
 
     const [loading, setLoading] = useState(true);
     const [bookingsLoading, setBookingsLoading] = useState(true);
+    const [statsLoading, setStatsLoading] = useState(true);
 
     const [error, setError] = useState("");
     const [message, setMessage] = useState("");
@@ -23,6 +25,30 @@ function AdminDashboard({ onBack }) {
     });
 
     const token = localStorage.getItem("token");
+
+    const fetchStats = async () => {
+        setStatsLoading(true);
+
+        try {
+            const response = await fetch("/api/admin/dashboard/stats", {
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                },
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to load dashboard statistics.");
+            }
+
+            setStats(data);
+        } catch (err) {
+            setError(err.message);
+        } finally {
+            setStatsLoading(false);
+        }
+    };
 
     const fetchFlights = async () => {
         setLoading(true);
@@ -74,9 +100,16 @@ function AdminDashboard({ onBack }) {
     };
 
     useEffect(() => {
+        fetchStats();
         fetchFlights();
         fetchBookings();
     }, []);
+
+    const refreshDashboard = () => {
+        fetchStats();
+        fetchFlights();
+        fetchBookings();
+    };
 
     const handleChange = (e) => {
         setFlight({
@@ -131,6 +164,8 @@ function AdminDashboard({ onBack }) {
             });
 
             await fetchFlights();
+            await fetchStats();
+
         } catch (err) {
             setError(err.message);
         }
@@ -158,7 +193,10 @@ function AdminDashboard({ onBack }) {
             }
 
             setMessage("Flight deleted successfully!");
+
             await fetchFlights();
+            await fetchStats();
+
         } catch (err) {
             setError(err.message);
         }
@@ -176,6 +214,44 @@ function AdminDashboard({ onBack }) {
 
             {error && <p className="flight-error">{error}</p>}
             {message && <p className="flight-success">{message}</p>}
+
+            {/* Dashboard Analytics */}
+
+            <h2>Dashboard Overview</h2>
+
+            <button className="search-btn" onClick={refreshDashboard}>
+                Refresh Dashboard
+            </button>
+
+            {statsLoading && <p>Loading dashboard statistics...</p>}
+
+            {stats && (
+                <div className="analytics-grid">
+
+                    <div className="analytics-card">
+                        <h3>Total Flights</h3>
+                        <h1>{stats.totalFlights}</h1>
+                    </div>
+
+                    <div className="analytics-card">
+                        <h3>Total Bookings</h3>
+                        <h1>{stats.totalBookings}</h1>
+                    </div>
+
+                    <div className="analytics-card">
+                        <h3>Total Customers</h3>
+                        <h1>{stats.totalCustomers}</h1>
+                    </div>
+
+                    <div className="analytics-card">
+                        <h3>Total Revenue</h3>
+                        <h1>₹{Number(stats.totalRevenue).toLocaleString("en-IN")}</h1>
+                    </div>
+
+                </div>
+            )}
+
+            {/* Add Flight */}
 
             <div className="auth-card">
                 <h2>Add New Flight</h2>
@@ -211,6 +287,8 @@ function AdminDashboard({ onBack }) {
                 </form>
             </div>
 
+            {/* Manage Flights */}
+
             <h2>Manage Flights</h2>
 
             <button className="search-btn" onClick={fetchFlights}>
@@ -224,12 +302,10 @@ function AdminDashboard({ onBack }) {
                     <div className="my-booking-card" key={item.id}>
                         <h3>{item.airline} - {item.flightNumber}</h3>
                         <h2>{item.origin} → {item.destination}</h2>
-
                         <p>Departure: {item.departureTime}</p>
                         <p>Arrival: {item.arrivalTime}</p>
                         <p>Total Seats: {item.totalSeats}</p>
                         <p>Available Seats: {item.availableSeats}</p>
-
                         <h3>Price: ₹{item.price}</h3>
 
                         <button
@@ -243,6 +319,8 @@ function AdminDashboard({ onBack }) {
             </div>
 
             <hr />
+
+            {/* All Customer Bookings */}
 
             <h2>All Customer Bookings</h2>
             <p>View and monitor all customer reservations.</p>

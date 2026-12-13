@@ -1,3 +1,4 @@
+
 package com.skyroute.ai.repository;
 
 import com.skyroute.ai.entity.User;
@@ -10,4 +11,6 @@ public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
 
     boolean existsByEmail(String email);
+
+    long countByRole(String role);
 }
