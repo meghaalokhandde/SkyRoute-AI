@@ -51,6 +51,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/flights/**")
                         .hasAnyRole("ADMIN", "CUSTOMER")
 
+                        .requestMatchers(HttpMethod.GET, "/api/bookings/all")
+                        .hasRole("ADMIN")
+
                         .requestMatchers("/api/bookings/**")
                         .hasAnyRole("ADMIN", "CUSTOMER")
 

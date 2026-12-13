@@ -1,15 +1,24 @@
-
 import { useState } from "react";
 import "./App.css";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Flights from "./pages/Flights";
+import MyBookings from "./pages/MyBookings";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
   const [page, setPage] = useState("home");
-  const [user, setUser] = useState(null);
+
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("user"));
+    } catch {
+      return null;
+    }
+  });
 
   const handleLogin = (data) => {
+    localStorage.setItem("user", JSON.stringify(data));
     setUser(data);
     setPage("home");
   };
@@ -26,6 +35,14 @@ function App() {
     return <Flights onBack={() => setPage("home")} />;
   }
 
+  if (page === "myBookings") {
+    return <MyBookings onBack={() => setPage("home")} />;
+  }
+
+  if (page === "adminDashboard") {
+    return <AdminDashboard onBack={() => setPage("home")} />;
+  }
+
   return (
       <div className="app">
         <nav className="navbar">
@@ -40,11 +57,38 @@ function App() {
           <div className="nav-buttons">
             {user ? (
                 <>
-                  <span className="welcome-user">Hi, {user.fullName}</span>
-                  <button className="login-btn" onClick={() => {
-                    localStorage.removeItem("token");
-                    setUser(null);
-                  }}>Logout</button>
+
+                  <>
+                    <span className="welcome-user">Hi, {user.fullName}</span>
+
+                    {user.role === "ADMIN" ? (
+                        <button
+                            className="login-btn"
+                            onClick={() => setPage("adminDashboard")}
+                        >
+                          Admin Dashboard
+                        </button>
+                    ) : (
+                        <button
+                            className="login-btn"
+                            onClick={() => setPage("myBookings")}
+                        >
+                          My Bookings
+                        </button>
+                    )}
+
+                    <button
+                        className="login-btn"
+                        onClick={() => {
+                          localStorage.removeItem("token");
+                          localStorage.removeItem("user");
+                          setUser(null);
+                          setPage("home");
+                        }}
+                    >
+                      Logout
+                    </button>
+                  </>
                 </>
             ) : (
                 <>

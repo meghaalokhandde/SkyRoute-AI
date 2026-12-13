@@ -92,6 +92,11 @@ public class BookingService {
         return bookingRepository.findByUserId(user.getId());
     }
 
+    @Transactional(readOnly = true)
+    public java.util.List<Booking> getAllBookings() {
+        return bookingRepository.findAll();
+    }
+
     @Transactional
     public void cancelBooking(Long bookingId, String email) {
 

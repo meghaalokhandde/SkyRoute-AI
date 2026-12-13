@@ -19,6 +19,7 @@ public class FlightService {
     }
 
     public Flight addFlight(Flight flight) {
+        flight.setAvailableSeats(flight.getTotalSeats());
         return flightRepository.save(flight);
     }
 

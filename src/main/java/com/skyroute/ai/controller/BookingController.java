@@ -75,6 +75,30 @@ public class BookingController {
         return ResponseEntity.ok(bookings);
     }
 
+    @GetMapping("/all")
+    public ResponseEntity<java.util.List<BookingResponse>> getAllBookings() {
+
+        java.util.List<BookingResponse> bookings =
+                bookingService.getAllBookings()
+                        .stream()
+                        .map(booking -> new BookingResponse(
+                                booking.getId(),
+                                booking.getUser().getFullName(),
+                                booking.getUser().getEmail(),
+                                booking.getFlight().getAirline(),
+                                booking.getFlight().getFlightNumber(),
+                                booking.getFlight().getOrigin(),
+                                booking.getFlight().getDestination(),
+                                booking.getNumberOfSeats(),
+                                booking.getTotalPrice(),
+                                booking.getBookingStatus(),
+                                booking.getBookingDate()
+                        ))
+                        .toList();
+
+        return ResponseEntity.ok(bookings);
+    }
+
     @PutMapping("/{bookingId}/cancel")
     public ResponseEntity<String> cancelBooking(
             @PathVariable Long bookingId,
