@@ -59,6 +59,8 @@ public class SecurityConfig {
 
                         .requestMatchers("/api/admin/dashboard/**").hasRole("ADMIN")
 
+                        .requestMatchers("/api/ai/**").hasAnyRole("ADMIN", "CUSTOMER")
+
                         .anyRequest().authenticated()
                 )
                 .addFilterBefore(
