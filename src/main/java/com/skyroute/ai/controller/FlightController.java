@@ -2,6 +2,9 @@ package com.skyroute.ai.controller;
 
 import com.skyroute.ai.entity.Flight;
 import com.skyroute.ai.service.FlightService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,7 +23,9 @@ public class FlightController {
     }
 
     @PostMapping
-    public ResponseEntity<Flight> addFlight(@RequestBody Flight flight) {
+    public ResponseEntity<Flight> addFlight(
+            @Valid @RequestBody Flight flight) {
+
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(flightService.addFlight(flight));
     }
@@ -32,14 +37,27 @@ public class FlightController {
 
     @GetMapping("/{id}")
     public ResponseEntity<Flight> getFlightById(@PathVariable Long id) {
+
         return flightService.getFlightById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Flight> updateFlight(
+            @PathVariable Long id,
+            @Valid @RequestBody Flight flight) {
+
+        return ResponseEntity.ok(
+                flightService.updateFlight(id, flight)
+        );
+    }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteFlight(@PathVariable Long id) {
+
         flightService.deleteFlight(id);
+
         return ResponseEntity.noContent().build();
     }
 
@@ -50,6 +68,7 @@ public class FlightController {
             @RequestParam LocalDate departureDate,
             @RequestParam(defaultValue = "price") String sortBy
     ) {
+
         List<Flight> flights;
 
         if (sortBy.equalsIgnoreCase("departureTime")) {
